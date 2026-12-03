@@ -72,6 +72,9 @@ def export() -> int:
             out.write_text(relativise(render(client, path), target), encoding="utf-8")
             count += 1
         (DIST / "404.html").write_text(relativise(render(client, "/missing-page", 404), "404.html"), encoding="utf-8")
+    # GitHub Pages project sites require the landing page at the artifact root.
+    if not (DIST / "index.html").is_file():
+        raise SystemExit("Static export did not create dist/index.html")
     (DIST / ".nojekyll").write_text("")
     return count
 
