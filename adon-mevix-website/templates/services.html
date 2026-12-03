@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}Services | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.services.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero svc-hub" data-scene="3">
+  <p class="lbl">{{ pages.services.label }}</p>
+  <h1 class="hd"><span data-scr>{{ pages.services.title }}</span></h1>
+  <p class="lead">{{ pages.services.intro }}</p>
+
+  {% for gid, label, first in groups %}
+  <div class="svc-group">
+    <h2>{{ label }}</h2>
+    <div class="svc-buttons">
+      {% for s in services if s.group == gid %}
+      <a class="svc-btn rv" href="{{ url_for('service_detail', slug=s.slug) }}">
+        <span class="svc-solves">{{ s.solves }}</span>
+        <span class="svc-name">{{ s.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="sec cta-band" data-scene="6">
+  <div class="cta-inner">
+    <h2 class="hd"><span data-scr>Not sure where to start?</span></h2>
+    <p class="sub">Tell us the problem. We'll suggest the right mix.</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('contact_page') }}">Get in touch</a>
+      <a class="btn ghost" href="{{ url_for('pricing') }}">See pricing</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

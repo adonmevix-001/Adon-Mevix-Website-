@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ service.name }} | {{ site.name }}{% endblock %}
+{% block description %}{{ service.body }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero svc-page" data-scene="3">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ url_for('services') }}">Services</a><span aria-hidden="true">/</span><span>{{ group_labels[service.group] }}</span></nav>
+  <h1 class="hd"><span data-scr>{{ service.name }}</span></h1>
+  <p class="sub">{{ service.solves }}</p>
+  <p class="lead">{{ service.body }}</p>
+
+  <div class="svc-detail">
+    <div class="svc-main rv">
+      <p>{{ service.detail }}</p>
+      <h2>What's included</h2>
+      <ul class="checks">{% for item in service.includes %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <aside class="svc-side rv">
+      <h2>Ideal for</h2>
+      <p>{{ service.ideal }}</p>
+      <ul class="tags">{% for tag in service.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+      <a class="btn" href="{{ url_for('contact_page', service=service.name) }}">Get a quote</a>
+      <a class="btn ghost" href="{{ url_for('services') }}">All services</a>
+    </aside>
+  </div>
+
+  {% if related %}
+  <div class="svc-related">
+    <h2>Related services</h2>
+    <div class="svc-buttons">
+      {% for s in related %}
+      <a class="svc-btn" href="{{ url_for('service_detail', slug=s.slug) }}"><span class="svc-solves">{{ s.solves }}</span><span class="svc-name">{{ s.name }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <a class="next-link" href="{{ url_for('service_detail', slug=next_service.slug) }}">Next service: {{ next_service.name }}</a>
+</section>
+{% endblock %}

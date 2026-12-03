@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}Blog | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.blog.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero blog" data-scene="6">
+  <p class="lbl">{{ pages.blog.label }}</p>
+  <h1 class="hd"><span data-scr>{{ pages.blog.title }}</span></h1>
+  <p class="lead">{{ pages.blog.intro }}</p>
+  {{ ui.post_cards(posts) }}
+</section>
+{% endblock %}

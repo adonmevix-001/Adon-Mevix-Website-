@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}Contact | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.contact.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero contact" data-scene="6">
+  <div class="contact-grid">
+    <div>
+      <p class="lbl">{{ pages.contact.label }}</p>
+      <h1 class="hd"><span data-scr>{{ pages.contact.title }}</span></h1>
+      <p class="sub">{{ contact.subtitle }}</p>
+      <p class="lead">{{ pages.contact.intro }}</p>
+      {{ ui.channels(details) }}
+    </div>
+    <form id="enquiry" action="{{ url_for('contact_api') }}" method="post" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Email or phone<input name="contact" autocomplete="email" required maxlength="120"></label>
+      <label>Service
+        <select name="service">
+          <option value="">Not sure yet</option>
+          {% for s in services %}<option>{{ s.name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Package
+        <select name="plan">
+          <option value="">Not decided</option>
+          {% for name in plan_options %}<option>{{ name }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="full">What do you need?<textarea name="message" required maxlength="2000" rows="5"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn full" type="submit">Request my consultation</button>
+      <p class="msg full" role="status"></p>
+    </form>
+  </div>
+</section>
+{% endblock %}

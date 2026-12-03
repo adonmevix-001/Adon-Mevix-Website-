@@ -1,0 +1,130 @@
+{# Reusable blocks shared by the home page and the separate pages. #}
+
+{% macro page_hero(meta, scene, extra_class="") %}
+<section class="sec page-hero {{ extra_class }}" data-scene="{{ scene }}">
+  <p class="lbl">{{ meta.label }}</p>
+  <h1 class="hd"><span data-scr>{{ meta.title }}</span></h1>
+  <p class="lead">{{ meta.intro }}</p>
+  {{ caller() if caller }}
+</section>
+{% endmacro %}
+
+{% macro why_block(why) %}
+<h2 class="hd"><span data-scr>{{ why.title }}</span></h2>
+<p class="lead">{{ why.intro }}</p>
+<div class="why-grid">
+  {% for title, text in why['items'] %}<div class="why-item rv"><h3>{{ title }}</h3><p>{{ text }}</p></div>{% endfor %}
+</div>
+<p class="promise rv">{{ why.promise[0] }} <em>{{ why.promise[1] }}</em></p>
+{% endmacro %}
+
+{% macro pillars_block(pillars) %}
+<h2 class="hd"><span data-scr>{{ pillars.title }}</span></h2>
+<div class="pillar-grid">
+  {% for name, text in pillars['items'] %}
+  <article class="pillar rv"><div class="holo"></div><h3>{{ name }}</h3><p>{{ text }}</p></article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro process_section(process, scene) %}
+<section id="process" class="process" data-scene="{{ scene }}">
+  <div class="pin">
+    <div class="phead">
+      <p class="lbl">{{ process.label }}</p>
+      <h2 class="hd"><span data-scr>{{ process.title }}</span></h2>
+      <p class="lead">{{ process.lede }}</p>
+    </div>
+    <div class="track">
+      <svg class="path" aria-hidden="true">
+        <defs><linearGradient id="pgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2bd6"/><stop offset=".5" stop-color="#8f6bff"/><stop offset="1" stop-color="#d9c9ff"/></linearGradient></defs>
+        <path class="base"/><path class="line"/>
+      </svg>
+      <ol class="steps">
+        {% for title, text in process.steps %}
+        <li class="step"><span class="node" aria-hidden="true"></span><div class="pcard"><h3>{{ title }}</h3><p>{{ text }}</p></div></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro packages_block(packages) %}
+<div class="tabs" role="tablist" aria-label="Package type">
+  {% for key, pack in packages.items() %}
+  <button type="button" role="tab" id="tab-{{ key }}" aria-controls="panel-{{ key }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ 0 if loop.first else -1 }}">{{ pack.tab }}</button>
+  {% endfor %}
+</div>
+{% for key, pack in packages.items() %}
+<div class="panel" role="tabpanel" id="panel-{{ key }}" aria-labelledby="tab-{{ key }}"{% if not loop.first %} hidden{% endif %}>
+  <p class="lead">{{ pack.intro }}</p>
+  <div class="plans">
+    {% for p in pack.plans %}
+    <article class="plan{% if p.popular %} pop{% endif %}">
+      <div class="holo"></div>
+      {% if p.popular %}<p class="badge">Most popular</p>{% endif %}
+      <h3>{{ p.name }}</h3>
+      <p class="tier">{{ p.tier }}</p>
+      <p class="price">{{ p.price }}<small>/month</small></p>
+      <ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+      <a class="btn{% if not p.popular %} ghost{% endif %}" href="{{ url_for('contact_page', package=p.name) }}">Choose {{ p.name }}</a>
+    </article>
+    {% endfor %}
+  </div>
+  <ul class="perks">{% for a, b in pack.perks %}<li><b>{{ a }}</b><span>{{ b }}</span></li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endmacro %}
+
+{% macro addons_block(addons) %}
+<div class="addons" id="addons">
+  <h2 class="hd">{{ addons.title }}</h2>
+  <p class="lead">{{ addons.intro }}</p>
+  <ul class="addon-grid">
+    {% for title, text in addons['items'] %}<li class="rv"><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endfor %}
+  </ul>
+</div>
+{% endmacro %}
+
+{% macro post_cards(posts) %}
+<div class="posts">
+  {% for p in posts %}
+  <article class="post rv">
+    <p class="meta">{{ p.category }} · <time datetime="{{ p.date }}">{{ p.date_label }}</time> · {{ p.read }}</p>
+    <h3><a href="{{ url_for('blog_post', slug=p.slug) }}">{{ p.title }}</a></h3>
+    <p>{{ p.excerpt }}</p>
+    <span class="more" aria-hidden="true">Read article</span>
+  </article>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro testimonials_block(testimonials, placeholders) %}
+<div class="quotes">
+  {% if testimonials %}
+    {% for t in testimonials %}
+    <figure class="quote rv">
+      <blockquote>{{ t.quote }}</blockquote>
+      <figcaption><b>{{ t.name }}</b>{% if t.company %}<span>{{ t.company }}</span>{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  {% else %}
+    {% for i in placeholders %}
+    <figure class="quote ph rv">
+      <blockquote>Client review coming soon.</blockquote>
+      <figcaption><b>Client name</b><span>Company</span></figcaption>
+    </figure>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro channels(details) %}
+<ul class="channels">
+  <li><span>Direct hotline</span><a href="tel:{{ details.phone_link }}">{{ details.phone }}</a></li>
+  <li><span>Email</span><a href="mailto:{{ details.email }}">{{ details.email }}</a></li>
+  <li><span>Instagram</span><a href="{{ details.instagram_url }}" target="_blank" rel="noopener">@{{ details.instagram }}</a></li>
+  <li><span>Facebook page</span>{% if details.facebook_url %}<a href="{{ details.facebook_url }}" target="_blank" rel="noopener">{{ details.facebook }}</a>{% else %}<b>{{ details.facebook }}</b>{% endif %}</li>
+</ul>
+{% endmacro %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found | {{ site.name }}{% endblock %}
+{% block content %}
+<section class="sec article" data-scene="0">
+  <p class="lbl">Error 404</p>
+  <h1 class="hd">This page drifted off into space.</h1>
+  <p class="lead">The link may be old or mistyped. Everything we do is one click away on the home page.</p>
+  <a class="btn" href="{{ url_for('home') }}">Back to {{ site.name }}</a>
+</section>
+{% endblock %}

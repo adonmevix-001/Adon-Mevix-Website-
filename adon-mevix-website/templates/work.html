@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Our work | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.work.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero work-page" data-scene="4">
+  <p class="lbl">{{ pages.work.label }}</p>
+  <h1 class="hd"><span data-scr>{{ pages.work.title }}</span></h1>
+  <p class="lead">{{ pages.work.intro }}</p>
+
+  <div class="filters" role="group" aria-label="Filter work">
+    <button type="button" class="on" data-filter="all" aria-pressed="true">All work</button>
+    {% for gid, label, first in groups %}<button type="button" data-filter="{{ gid }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+  </div>
+
+  <div class="gallery">
+    {% if work %}
+      {% for w in work %}
+      <figure class="shot rv" data-group="{{ w.group }}">
+        <button type="button" class="shot-open" data-src="{{ url_for('static', filename=w.image) }}" data-title="{{ w.title }}" aria-label="View {{ w.title }} larger">
+          <img src="{{ url_for('static', filename=w.image) }}" alt="{{ w.title }}" loading="lazy">
+        </button>
+        <figcaption><span class="kind">{{ group_labels[w.group] }}</span><b>{{ w.title }}</b>{% if w.client %}<span>{{ w.client }}</span>{% endif %}{% if w.summary %}<span>{{ w.summary }}</span>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    {% else %}
+      {% for i in work_placeholders %}
+      {% set gid = groups[i % groups|length][0] %}
+      <figure class="shot ph rv" data-group="{{ gid }}">
+        <div class="shot-ph" aria-hidden="true"><i></i></div>
+        <figcaption><span class="kind">{{ group_labels[gid] }}</span><b>Work sample coming soon</b></figcaption>
+      </figure>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <dialog id="lightbox" aria-label="Work sample">
+    <button class="x" type="button">Close</button>
+    <img alt="">
+    <p class="lb-title"></p>
+  </dialog>
+</section>
+
+<section class="sec cta-band" data-scene="6">
+  <div class="cta-inner">
+    <h2 class="hd"><span data-scr>Want work like this?</span></h2>
+    <p class="sub">Let's talk about your brand.</p>
+    <div class="actions"><a class="btn" href="{{ url_for('contact_page') }}">Get in touch</a></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}Pricing | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.pricing.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero pricing" data-scene="5">
+  <p class="lbl">{{ pages.pricing.label }}</p>
+  <h1 class="hd"><span data-scr>{{ pages.pricing.title }}</span></h1>
+  <p class="lead">{{ pages.pricing.intro }}</p>
+  {{ ui.packages_block(packages) }}
+  {{ ui.addons_block(addons) }}
+</section>
+
+<section class="sec cta-band" data-scene="6">
+  <div class="cta-inner">
+    <h2 class="hd"><span data-scr>Need something custom?</span></h2>
+    <p class="sub">We'll shape a package around your budget and goals.</p>
+    <div class="actions"><a class="btn" href="{{ url_for('contact_page') }}">Request a consultation</a></div>
+  </div>
+</section>
+{% endblock %}

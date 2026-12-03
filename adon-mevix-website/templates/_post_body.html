@@ -1,0 +1,4 @@
+<p class="meta">{{ p.category }} · <time datetime="{{ p.date }}">{{ p.date_label }}</time> · {{ p.read }}</p>
+<h1 class="hd">{{ p.title }}</h1>
+{% for kind, text in p.body %}{% if kind == "h" %}<h2>{{ text }}</h2>{% else %}<p>{{ text }}</p>{% endif %}
+{% endfor %}

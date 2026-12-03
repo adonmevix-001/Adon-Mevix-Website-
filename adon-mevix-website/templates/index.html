@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block content %}
+
+{# Each section's data-scene picks the 3D world behind it:
+   0 knight logo  1 light tunnel  2 torus  3 DNA helix  4 honeycomb  5 galaxy  6 ember forest #}
+
+<section id="home" class="sec hero" data-scene="0">
+  <div class="hero-row">
+    <div>
+      <h1 class="hd"><span data-scr>{{ site.name }}</span></h1>
+      <p class="tagline">{{ site.tagline }}</p>
+    </div>
+    <div class="cue"><i></i>Scroll to explore</div>
+  </div>
+</section>
+
+<section id="about" class="sec about" data-scene="1">
+  <div class="about-copy">
+    <p class="lbl">{{ about.label }}</p>
+    <h2 class="hd"><span data-scr>{{ about.title }}</span></h2>
+    <p class="sub">{{ about.subtitle }}</p>
+    {% for para in about.body %}<p class="lead">{{ para }}</p>{% endfor %}
+    <p class="goal rv">{{ about.quote }}</p>
+    <div class="actions rv">
+      <a class="btn" href="{{ url_for('about') }}">Meet the team</a>
+      <a class="btn ghost" href="{{ url_for('contact_page') }}">Let's work together</a>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="sec why" data-scene="2">
+  <div class="why-copy">{{ ui.why_block(why) }}</div>
+</section>
+
+<section class="sec pillars" data-scene="2">
+  {{ ui.pillars_block(pillars) }}
+</section>
+
+<section id="services" class="services" data-scene="3" style="--n:{{ services|length }}">
+  <div class="stick">
+    <div class="wt">
+      <h2 class="hd">{{ services_heading }}</h2>
+      <a class="btn btn-sm ghost" href="{{ url_for('services') }}">Explore all services</a>
+    </div>
+    <div class="helix">
+      {% for s in services %}
+      <article class="card" data-group="{{ s.group }}">
+        <div class="holo"></div>
+        <p class="lbl">{{ s.solves }}</p>
+        <h3 class="hd">{{ s.name }}</h3>
+        <p class="cbody">{{ s.body }}</p>
+        <ul>{% for tag in s.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        <a class="card-link" href="{{ url_for('service_detail', slug=s.slug) }}" aria-label="Explore {{ s.name }}">Explore this service</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{{ ui.process_section(process, 4) }}
+
+<section id="clients" class="sec clients" data-scene="4">
+  <p class="lbl">Our trusted clients</p>
+  <h2 class="hd"><span data-scr>Brands that grow with us</span></h2>
+  {% for row in range(2) %}
+  <div class="marquee{% if row == 1 %} rev{% endif %}"{% if row == 1 %} aria-hidden="true"{% else %} aria-label="Client logos"{% endif %}>
+    <div class="mq-track">
+      {% for copy in range(2) %}
+      <div class="mq-set"{% if copy == 1 %} aria-hidden="true"{% endif %}>
+        {% if clients %}
+          {% for c in clients %}<div class="logo">{% if c.logo %}<img src="{{ url_for('static', filename=c.logo) }}" alt="{{ c.name }}" loading="lazy">{% else %}<span>{{ c.name }}</span>{% endif %}</div>{% endfor %}
+        {% else %}
+          {% for i in placeholders %}<div class="logo ph"><i aria-hidden="true"></i><span>Your client logo</span></div>{% endfor %}
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="pricing" class="sec pricing" data-scene="5">
+  <p class="lbl">Pricing</p>
+  <h2 class="hd"><span data-scr>Choose the package that</span><span data-scr>grows your business</span></h2>
+  {{ ui.packages_block(packages) }}
+  {{ ui.addons_block(addons) }}
+  <a class="btn ghost more-btn" href="{{ url_for('pricing') }}">See full pricing</a>
+</section>
+
+<section id="blog" class="sec blog" data-scene="6">
+  <p class="lbl">Insights &amp; ideas</p>
+  <h2 class="hd"><span data-scr>From the {{ site.name }} blog</span></h2>
+  {{ ui.post_cards(posts) }}
+  <a class="btn ghost more-btn" href="{{ url_for('blog') }}">View all posts</a>
+</section>
+
+<section id="testimonials" class="sec testimonials" data-scene="6">
+  <p class="lbl">Testimonials</p>
+  <h2 class="hd"><span data-scr>What our clients say</span></h2>
+  {{ ui.testimonials_block(testimonials, testimonial_placeholders) }}
+</section>
+
+<section id="contact" class="sec cta-band" data-scene="6">
+  <div class="contact-grid">
+    <div>
+      <p class="lbl">{{ contact.label }}</p>
+      <h2 class="hd"><span data-scr>{{ contact.title }}</span></h2>
+      <p class="sub">{{ contact.subtitle }}</p>
+      <p class="lead">{{ contact.body }}</p>
+      <a class="btn" href="{{ url_for('contact_page') }}">Request a consultation</a>
+    </div>
+    {{ ui.channels(details) }}
+  </div>
+</section>
+{% endblock %}

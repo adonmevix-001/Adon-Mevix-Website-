@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | {{ site.name }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+<article class="sec article" data-scene="5">
+  <a class="back" href="{{ url_for('blog') }}">Back to the blog</a>
+  <div class="article-body">
+    {% set p = post %}{% include "_post_body.html" %}
+  </div>
+  <a class="btn" href="{{ url_for('contact_page') }}">Talk to {{ site.name }}</a>
+</article>
+{% endblock %}

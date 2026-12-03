@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% import "_parts.html" as ui with context %}
+{% block title %}About | {{ site.name }}{% endblock %}
+{% block description %}{{ pages.about.intro }}{% endblock %}
+{% block content %}
+
+<section class="sec page-hero about-hero" data-scene="1">
+  <p class="lbl">About the company</p>
+  <h1 class="hd"><span data-scr>{{ about.title }}</span></h1>
+  <p class="sub">{{ about.subtitle }}</p>
+  {% for para in about.body %}<p class="lead">{{ para }}</p>{% endfor %}
+  <p class="goal rv">{{ about.quote }}</p>
+</section>
+
+<section id="team" class="sec team" data-scene="2">
+  <p class="lbl">Our team</p>
+  <h2 class="hd"><span data-scr>The people behind {{ site.name }}</span></h2>
+  <div class="team-grid">
+    {% for m in team %}
+    <article class="member rv{% if loop.first %} lead-member{% endif %}">
+      <div class="photo">
+        {% if m.has_photo %}
+          <img src="{{ url_for('static', filename=m.photo) }}" alt="{{ m.name or m.role }}" loading="lazy">
+        {% else %}
+          <div class="photo-ph" aria-hidden="true"><i></i><span>Photo coming soon</span></div>
+        {% endif %}
+      </div>
+      <div class="member-body">
+        <h3>{% if m.name %}{{ m.name }}{% else %}<span class="tbc">Name coming soon</span>{% endif %}</h3>
+        <p class="role">{{ m.role }}</p>
+        <p>{{ m.bio }}</p>
+        <ul>{% for f in m.focus %}<li>{{ f }}</li>{% endfor %}</ul>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sec why" data-scene="2">
+  <div class="why-copy">{{ ui.why_block(why) }}</div>
+</section>
+
+<section class="sec cta-band" data-scene="4">
+  <div class="cta-inner">
+    <h2 class="hd"><span data-scr>{{ contact.title }}</span></h2>
+    <p class="sub">{{ contact.subtitle }}</p>
+    <div class="actions">
+      <a class="btn" href="{{ url_for('contact_page') }}">Get in touch</a>
+      <a class="btn ghost" href="{{ url_for('services') }}">See our services</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
