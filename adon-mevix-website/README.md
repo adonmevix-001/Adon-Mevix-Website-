@@ -134,17 +134,27 @@ Without these settings the site still works: the form copies the visitor's
 message and asks them to email adonmevix@gmail.com or call, so no enquiry is
 lost silently.
 
-## Deploy
+## Deploy to GitHub Pages
 
-**Vercel (recommended, keeps the contact form working).** Import this GitHub
-repo in Vercel, add the environment variables above under Project > Settings >
-Environment Variables, and deploy. `vercel.json` routes every request to the
-Flask app.
+This repository includes a GitHub Actions workflow at
+`.github/workflows/pages.yml`. It installs Flask, runs `python freeze.py`,
+and publishes the generated `dist/` directory to GitHub Pages.
 
-**GitHub Pages (static, no Python on the server).** Run `python freeze.py`,
-then publish the `dist/` folder. It writes one `.html` file per page with
-relative links. Everything works except email sending: the form uses the
-copy-and-email fallback.
+### Enable GitHub Pages once
+
+1. Open the repository on GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+4. Save the setting.
+
+After that, every push to `main` that changes `adon-mevix-website/` automatically
+builds and publishes the site. You can also start a deployment manually from
+the repository's **Actions** tab using **Deploy static site to GitHub Pages**.
+
+GitHub Pages is a static host, so it does not run Flask or the `/api/contact`
+email endpoint. The exported site keeps its pages, styling, assets and browser
+interactions; the contact form uses its copy-and-email fallback instead of
+sending mail from the server.
 
 ## Notes
 
